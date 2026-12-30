@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RJ PERSONAL AI TEAM</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #030817;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.command-center {
+  position: relative;
+  width: 100%;
+  max-width: 1536px;
+  margin: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.command-center img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hotspot {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid cyan;
+}
+
+#social {
+  left: 1%;
+  top: 2%;
+  width: 17%;
+  height: 28%;
+}
+
+#mobile {
+  left: 17%;
+  top: 6%;
+  width: 13%;
+  height: 25%;
+}
+
+#status {
+  left: 70%;
+  top: 5%;
+  width: 14%;
+  height: 25%;
+}
+
+#quick {
+  left: 83%;
+  top: 4%;
+  width: 16%;
+  height: 27%;
+}
+
+#meeting {
+  left: 33%;
+  top: 70%;
+  width: 34%;
+  height: 14%;
+}
+
+#vaidehi {
+  left: 22%;
+  top: 43%;
+  width: 16%;
+  height: 22%;
+}
+
+#ira {
+  left: 2%;
+  top: 43%;
+  width: 20%;
+  height: 22%;
+}
+
+#rushi {
+  left: 39%;
+  top: 42%;
+  width: 20%;
+  height: 23%;
+}
+
+#daksh {
+  left: 61%;
+  top: 43%;
+  width: 17%;
+  height: 22%;
+}
+
+#shaurya {
+  left: 80%;
+  top: 43%;
+  width: 19%;
+  height: 22%;
+}
+
+#boss {
+  left: 40%;
+  top: 35%;
+  width: 20%;
+  height: 13%;
+}
+
+#history {
+  left: 2%;
+  top: 70%;
+  width: 23%;
+  height: 14%;
+}
+
+#talk {
+  left: 84%;
+  top: 30%;
+  width: 15%;
+  height: 10%;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  background: #101c3c;
+  border: 2px solid #00cfff;
+  border-radius: 15px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 0 25px #006bff;
+}
+
+.modal-box button {
+  background: #087bff;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 25px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="command-center">
+  <img src="dashboard.png" alt="RJ Personal AI Team Command Center">
+
+  <button class="hotspot" id="social" aria-label="Social Media Control"></button>
+  <button class="hotspot" id="mobile" aria-label="Mobile Assistant"></button>
+  <button class="hotspot" id="status" aria-label="Team Status"></button>
+  <button class="hotspot" id="quick" aria-label="Quick Actions"></button>
+
+  <button class="hotspot" id="meeting" aria-label="Join Meeting"></button>
+  <button class="hotspot" id="vaidehi" aria-label="Vaidehi"></button>
+  <button class="hotspot" id="ira" aria-label="Ira"></button>
+  <button class="hotspot" id="rushi" aria-label="Rushi Boss"></button>
+  <button class="hotspot" id="daksh" aria-label="Daksh"></button>
+  <button class="hotspot" id="shaurya" aria-label="Shaurya"></button>
+  <button class="hotspot" id="boss" aria-label="RJ Boss"></button>
+  <button class="hotspot" id="history" aria-label="Meeting History"></button>
+  <button class="hotspot" id="talk" aria-label="Talk to RJ Boss"></button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">RJ PERSONAL AI TEAM</h2>
+    <p id="modal-message"></p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const actions = {
+  social: ["Social Media Control", "Instagram, YouTube आणि Facebook जोडण्याची सुविधा पुढील टप्प्यात तयार करू."],
+  mobile: ["Mobile Assistant", "मोबाइल सहाय्यकाची सुविधा पुढील टप्प्यात जोडू."],
+  status: ["Team Status", "RJ BOSS, वैदेही, ईरा, RUSHI BOSS, दक्ष आणि शौर्य."],
+  quick: ["Quick Actions", "Talk to RJ BOSS, Join Meeting आणि Task History."],
+  meeting: ["Join Meeting", "टीम मीटिंग सिस्टम पुढील टप्प्यात जोडू."],
+  vaidehi: ["वैदेही", "Research Specialist"],
+  ira: ["ईरा", "Secretary Specialist"],
+  rushi: ["RUSHI BOSS", "Analyst Specialist"],
+  daksh: ["दक्ष", "Creator Specialist"],
+  shaurya: ["शौर्य", "Security Specialist"],
+  boss: ["RJ BOSS", "Main Manager – तुमच्या कामाचं नियोजन आणि वाटप."],
+  history: ["Task History", "कामांचा इतिहास पुढील टप्प्यात जोडू."],
+  talk: ["Talk to RJ BOSS", "Voice Assistant पुढील टप्प्यात जोडू."]
+};
+
+function openModal(title, message) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-message").textContent = message;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+Object.keys(actions).forEach(id => {
+  document.getElementById(id).addEventListener("click", () => {
+    openModal(actions[id][0], actions[id][1]);
+  });
+});
+</script>
+
+</body>
+</html>
